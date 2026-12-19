@@ -149,7 +149,7 @@ function mapHTML(th,o={}){
   if(a && o.lines) (o.pins||[]).forEach(q=>{ svg+=`<line class="conn" x1="${q.pos.x}" y1="${q.pos.y}" x2="${a.x}" y2="${a.y}" style="stroke:${colOf(q.p.col)}"/>`; });
   const pins=(o.pins||[]).map(q=>pinHTML(q.p,q.pos,q.cls||"",q.label)).join("");
   const me=o.me && o.me.pos && o.me.pos.set ? pinHTML(o.me.p,o.me.pos,"me",o.me.label) : "";
-  const star=a && o.star ? `<div class="pin star ${o.starPop?"pop":""}" style="left:${a.x}%;top:${a.y}%"><span class="pi">${ART.star?`<img src="${esc(ART.star)}" alt="">`:icHTML(o.star.p.ic||"⭐")}</span>${o.star.label?`<span class="pn">${esc(o.star.label)}</span>`:""}</div>` : "";
+  const star=a && o.star ? `<div class="pin star ${o.starPop?"pop":""} ${ART.star?"art":""}" style="left:${a.x}%;top:${a.y}%"><span class="pi">${ART.star?`<img src="${esc(ART.star)}" alt="">`:icHTML(o.star.p.ic||"⭐")}</span>${o.star.label?`<span class="pn">${esc(o.star.label)}</span>`:""}</div>` : "";
   return `<div class="map ${o.edit?"edit":""} ${o.mini?"mini":""}" ${o.id?`id="${o.id}"`:""}>
     <svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none">${svg}</svg>
     <span class="ax top">▲ ${esc(th.y[0])}</span><span class="ax bottom">▼ ${esc(th.y[1])}</span>

@@ -247,3 +247,6 @@ table.sc tr.lead td{color:var(--sea-dark)}
 .mode .ic img{width:54px;height:54px;object-fit:contain}
 .hero-img{display:block;max-width:240px;width:70%;margin:0 auto 8px}
 .logo-img{display:block;max-width:320px;width:86%;margin:0 auto}
+.pin.star.art .pi{background:#fff;padding:4px}
+.pin.star.art .pi img{object-fit:contain;border-radius:0}
+.hero-img{max-width:260px}
