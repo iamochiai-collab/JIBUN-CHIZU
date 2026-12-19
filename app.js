@@ -401,7 +401,7 @@ const P = (()=>{
     app.innerHTML=`${header()}
     ${isQ?bannerHTML("主役",qName(),"自分のほんとうの場所にピンを置いてね",qP().p):bannerHTML("この人はどこにいる？",qName(),`予想する人：${avaHTML(pl.p)}${esc(pl.name)}さん`,qP().p)}
     ${placeHTML(S.theme,S.pos,pl.p,isQ?"":pl.name,isQ?"地図をタップして、自分がいる場所にピンを置こう。指でなぞると動かせます。":`<b>${esc(qName())}</b>さんは、どのへんにいると思う？ 地図をタップしてピンを置こう。`)}
-    <button class="btn" id="ok" ${S.pos.set?"":"disabled"}>${isQ?"ここに決定！":"この予想で勝負！"}</button>`;
+    <div class="sticky-btn"><button class="btn" id="ok" ${S.pos.set?"":"disabled"}>${isQ?"ここに決定！":"この予想で勝負！"}</button></div>`;
     bindHeader();
     bindMap("pm",S.pos,pl.p,isQ?"":pl.name,()=>{ $("ok").disabled=!S.pos.set; });
     $("ok").onclick=()=>{
@@ -831,8 +831,8 @@ function vAnswer(R){
     return { html:`
     ${bannerHTML("主役",qn,"自分のほんとうの場所にピンを置いてね",me)}
     ${placeHTML(L.draft,L.pos,me,"","地図をタップして、自分がいる場所にピンを置こう。指でなぞると動かせます。（ほかの人には見えません）")}
-    <button class="btn" id="ok" ${L.pos.set?"":"disabled"}>ここに決定！</button>
-    <div class="gap"></div><button class="btn ghost small" id="bk">お題にもどる</button>`,
+    <button class="btn ghost small" id="bk">お題にもどる</button><div class="gap"></div>
+    <div class="sticky-btn"><button class="btn" id="ok" ${L.pos.set?"":"disabled"}>ここに決定！</button></div>`,
     bind(){
       bindMap("pm",L.pos,me,"",()=>{ $("ok").disabled=!L.pos.set; });
       $("bk").onclick=()=>{ L.stage="theme"; rerender(); };
@@ -867,7 +867,7 @@ function vGuess(R){
     return { html:`
     ${bannerHTML("この人はどこにいる？",qn,`予想する人：${avaHTML(myP)}${esc(nameOf(R,me))}さん（あなた）`,pinOf(R,q))}
     ${placeHTML(s.theme,pos,myP,nameOf(R,me),`<b>${esc(qn)}</b>さんは、どのへんにいると思う？ 地図をタップしてピンを置こう。`)}
-    <button class="btn" id="ok" ${pos.set?"":"disabled"}>この予想で勝負！</button>`,
+    <div class="sticky-btn"><button class="btn" id="ok" ${pos.set?"":"disabled"}>この予想で勝負！</button></div>`,
     bind(){
       bindMap("pm",pos,myP,nameOf(R,me),()=>{ $("ok").disabled=!pos.set; });
       $("ok").onclick=()=>{ if(!pos.set) return; O.be.update(O.id,{[`guesses/${me}`]:{x:pos.x,y:pos.y}}); };

@@ -56,7 +56,7 @@ h2{margin:0 0 10px;font-size:20px}
 .map .ov *{vector-effect:non-scaling-stroke}
 .map .grid{stroke:var(--map-line);stroke-width:1}
 .map .mid{stroke:#b89b55;stroke-width:2}
-.map .ansl{stroke:var(--red);stroke-width:3;stroke-dasharray:6 4}
+.map .ansl{stroke:var(--red);stroke-width:4;stroke-dasharray:8 4}
 .map .ansl.pop{animation:fadein .5s ease}
 .map .conn{stroke-width:2;stroke-dasharray:3 3;opacity:.85}
 .map .ring{fill:none;stroke:#f4b400;stroke-width:1.5;animation:fadein .6s ease}
