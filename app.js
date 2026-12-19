@@ -33,6 +33,7 @@ const EMOJI_ICONS = ["🐶","🐱","🐰","🐻","🐼","🦊","🐯","🦁","�
 const ICONS = (ART.avatars && ART.avatars.length) ? ART.avatars.slice() : EMOJI_ICONS;
 // 絵（img/…）なら画像、ちがえば絵文字で出す
 const icHTML = ic => /^img\//.test(String(ic||"")) ? `<img src="${esc(ic)}" alt="">` : esc(ic||"🐶");
+const PIN_WORD = (ART.avatars&&ART.avatars.length) ? "顔" : "どうぶつ";
 const COLS = ["#e63946","#1d6fd8","#2a9d55","#f08c00","#8e44ad","#e84393","#0a9396","#7a4e2d","#b08900","#34495e","#ff7a59","#5c7cfa"];
 const colOf = c => COLS[(+c||0)%COLS.length];
 const pickFree = (all,used) => { const u=new Set(used); const f=all.filter(a=>!u.has(a)); return shuffle(f.length?f:all)[0]; };
@@ -285,7 +286,7 @@ function viewHome(){
   scrollTop();
   app.innerHTML=`
   <div class="hero">
-    ${ART.hero?`<img class="hero-img" src="${esc(ART.hero)}" alt="">`:`<div class="hero-map">${mapHTML({t:"",x:["",""],y:["",""]},{mini:true,pins:[{p:{ic:"🐶",col:1},pos:{x:30,y:35}},{p:{ic:"🐱",col:2},pos:{x:62,y:70}},{p:{ic:"🐰",col:5},pos:{x:72,y:28}}],answer:{x:66,y:34},star:{p:{ic:"⭐"}},rings:true})}</div>`}
+    ${ART.hero?`<img class="hero-img" src="${esc(ART.hero)}" alt="">`:`<div class="hero-map">${mapHTML({t:"",x:["",""],y:["",""]},{mini:true,pins:[{p:{ic:ICONS[0],col:1},pos:{x:30,y:35}},{p:{ic:ICONS[1%ICONS.length],col:2},pos:{x:62,y:70}},{p:{ic:ICONS[2%ICONS.length],col:5},pos:{x:72,y:28}}],answer:{x:66,y:34},star:{p:{ic:"⭐"}},rings:true})}</div>`}
     ${ART.logo?`<img class="logo-img" src="${esc(ART.logo)}" alt="じぶん地図">`:`<div class="logo">じぶん<span>地図</span></div>`}
     <div class="tag">あの人は、この地図のどこにいる？</div>
   </div>
@@ -329,7 +330,7 @@ const P = (()=>{
     app.innerHTML=`
     <div class="bar"><span class="race">1台モード</span><button class="iconbtn" id="back">← もどる</button></div>
     <div class="card"><h2>プレイヤー</h2>${rows}
-      <p class="muted" style="margin:0 0 8px">左のピンをタップすると、どうぶつと色を変えられます</p>
+      <p class="muted" style="margin:0 0 8px">左のピンをタップすると、${PIN_WORD}と色を変えられます</p>
       ${S.names.length<MAX_PASS?`<button class="btn ghost small" id="add">＋ プレイヤーを追加</button>`:`<p class="muted center">最大${MAX_PASS}人です</p>`}</div>
     <div class="card"><h2>お題の種類</h2>${kindSegHTML(S.kind)}</div>
     <div class="card"><h2>何周する？</h2>
@@ -752,7 +753,7 @@ function vLobby(R){
   <div class="card">
     <h2>参加者（${ps.length}人）</h2>
     <ul class="plist">${ps.map(p=>`<li class="${p.online===false?"off":""}"><span class="dot"></span>${p.id===O.pid?`<button class="avbtn" id="mypin">${avaHTML(pinOf(R,p.id))}</button>`:avaHTML(pinOf(R,p.id))}${R.host===p.id?"👑":""}${esc(p.name)}${p.id===O.pid?`<span class="tag me">あなた</span>`:p.online===false?`<span class="tag">おやすみ</span>${host?`<button class="kick" data-kick="${p.id}">外す</button>`:""}`:""}</li>`).join("")}</ul>
-    <p class="muted" style="margin:8px 0 0">自分のピンをタップすると、どうぶつと色を変えられます</p>
+    <p class="muted" style="margin:8px 0 0">自分のピンをタップすると、${PIN_WORD}と色を変えられます</p>
   </div>
   ${host?`
   <div class="card"><h2>お題の種類</h2>${kindSegHTML(kind)}</div>
