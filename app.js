@@ -540,6 +540,7 @@ function viewOnlineEntry(prefill){
   const name=store.get("jc_name","");
   app.innerHTML=`
   <div class="bar"><span class="race">みんなのスマホで</span><button class="iconbtn" id="back">← もどる</button></div>
+  ${navigator.onLine===false?`<div class="demo-note">📵 いまはネットにつながっていません。みんなのスマホで遊ぶにはネットが必要です。電波がないときは「1台を回して遊ぶ」で遊べます。</div>`:""}
   ${O.be.demo?`<div class="demo-note">⚠️ いまは<b>おためしモード</b>です（オンラインの設定がまだです）。同じブラウザの別タブ同士でだけ遊べます。</div>`:""}
   <div class="card">
     <h2>あなたの名前</h2>
@@ -961,6 +962,10 @@ function vFinal(R){
 }
 
 // ===================== スタート =====================
+// 電波がなくても遊べるように（ホーム画面に追加したときも）
+if("serviceWorker" in navigator && location.protocol==="https:"){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
 (function boot(){
   const m=location.search.match(/[?&]room=([A-Za-z0-9]{4,8})/);
   if(m) viewOnlineEntry(m[1].toUpperCase());
