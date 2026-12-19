@@ -581,7 +581,7 @@ function freshPin(ps,excludePid){
   const others=Object.entries(ps||{}).filter(([k,p])=>k!==excludePid&&p.online!==false).map(([k,p])=>p);
   const usedIc=others.map(p=>p.ic), usedCol=others.map(p=>+p.col);
   const saved=myPin();
-  const ic = saved && !usedIc.includes(saved.ic) ? saved.ic : pickFree(ICONS,usedIc);
+  const ic = saved && ICONS.includes(saved.ic) && !usedIc.includes(saved.ic) ? saved.ic : pickFree(ICONS,usedIc);
   const col = saved && !usedCol.includes(+saved.col) ? +saved.col : pickFree(COLS.map((_,i)=>i),usedCol);
   return {ic,col};
 }
