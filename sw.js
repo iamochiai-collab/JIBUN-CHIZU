@@ -1,6 +1,6 @@
 // ===== オフライン用（電波がなくても「1台を回して遊ぶ」が使えるように）=====
 // ネットがあるときは毎回あたらしいファイルを取りにいき、取れないときだけ保存しておいたものを使います。
-const CACHE = "jibun-chizu-v1";
+const CACHE = "jibun-chizu-v2";
 const FILES = [
   "./",
   "index.html",
